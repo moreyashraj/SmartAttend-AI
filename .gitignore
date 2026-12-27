@@ -1,0 +1,95 @@
+# ==============================================================================
+# Secrets, Credentials & Environment Configuration
+# ==============================================================================
+# Firebase Admin service-account private keys
+*firebase-adminsdk*.json
+*service-account*.json
+*serviceAccount*.json
+credentials.json
+
+# Live client-side Firebase Web App config (keep *.example.js committed)
+**/firebase-config.js
+!**/firebase-config.example.js
+
+# Environment files and local secret headers
+.env
+.env.*
+!.env.example
+*.local
+*.secret*
+*.pem
+*.key
+**/secrets.h
+
+# Local databases / private data files
+*.db
+*.sqlite
+*.sqlite3
+data/
+private/
+
+# ==============================================================================
+# Python Environments & Bytecode Cache
+# ==============================================================================
+.venv/
+venv/
+env/
+ENV/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ==============================================================================
+# Machine Learning Model Weights & Captured Media
+# ==============================================================================
+# Ultralytics downloads yolo11n.pt automatically if missing
+*.pt
+*.onnx
+*.engine
+recordings/
+captures/
+*.mp4
+*.avi
+
+# ==============================================================================
+# Archives, Backups & Temporary Files
+# ==============================================================================
+*.zip
+*.tar.gz
+*.bak
+*.backup.*
+*.tmp
+*.temp
+*.log
+*.csv
+
+# Older standalone dashboard snapshot (kept locally, excluded from showcase)
+imp/
+
+# ==============================================================================
+# ESP32 / Arduino / PlatformIO Build Artifacts
+# ==============================================================================
+.pio/
+*.hex
+*.bin
+*.elf
+
+# ==============================================================================
+# Node / Web Tooling (if added later)
+# ==============================================================================
+node_modules/
+
+# ==============================================================================
+# OS & Editor Files
+# ==============================================================================
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

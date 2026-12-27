@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SmartAttend AI</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./firebase-config.js"></script>
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark">SA</span><div><strong>SmartAttend AI</strong><small>Attendance Console</small></div></div>
+    <nav>
+      <button class="nav active" data-page="overview">Overview</button>
+      <button class="nav" data-page="students">Students</button>
+      <button class="nav" data-page="attendance">Attendance</button>
+      <button class="nav" data-page="sessions">Sessions</button>
+      <button class="nav" data-page="events">Camera Events</button>
+    </nav>
+    <div class="connection"><span id="connectionDot" class="dot"></span><span id="connectionText">Connecting to Firebase…</span></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div><p class="eyebrow">SMARTATTEND / LIVE SYSTEM</p><h1 id="pageTitle">Overview</h1></div><div class="top-actions"><span id="clock"></span><button class="btn secondary" id="refreshBtn">Refresh</button></div></header>
+    <div id="notice" class="notice hidden" role="status"></div>
+    <section id="page-overview" class="page">
+      <div class="hero"><div><p class="eyebrow light">CLASSROOM PRESENCE</p><h2>Attendance, in one place.</h2><p>Live records from your Firebase project. No demo data.</p></div><div class="hero-icon">◉</div></div>
+      <div class="stats">
+        <article class="stat"><span>Registered students</span><strong id="statStudents">—</strong><small>Student records</small></article>
+        <article class="stat"><span>Today's check-ins</span><strong id="statCheckins">—</strong><small>From attendance records</small></article>
+        <article class="stat"><span>Current session</span><strong id="statSession">—</strong><small id="statSessionSub">Session status</small></article>
+        <article class="stat"><span>Camera events</span><strong id="statEvents">—</strong><small>Recorded events</small></article>
+      </div>
+      <div class="grid-two">
+        <article class="panel"><div class="panel-head"><div><h3>Recent check-ins</h3><p>Latest records from Firestore</p></div><button class="text-btn" data-goto="attendance">View all →</button></div><div id="recentCheckins" class="table-wrap"><p class="empty">Waiting for Firebase…</p></div></article>
+        <article class="panel"><div class="panel-head"><div><h3>Camera status</h3><p>Reported status only; camera tracks are anonymous</p></div></div><div id="cameraStatus" class="status-card"><span class="dot"></span><span>Waiting for status…</span></div><div class="callout">Camera track IDs are temporary and are not matched to student identities.</div></article>
+      </div>
+    </section>
+    <section id="page-students" class="page hidden">
+      <div class="toolbar"><div><h2>Students</h2><p>Register a student and their actual RFID card UID.</p></div><button class="btn primary" id="addStudentBtn">+ Add student</button></div>
+      <div class="panel"><div class="table-wrap" id="studentsTable"><p class="empty">Loading students…</p></div></div>
+    </section>
+    <section id="page-attendance" class="page hidden">
+      <div class="toolbar"><div><h2>Attendance</h2><p>Check-in records saved in Firestore.</p></div><input id="attendanceSearch" class="search" placeholder="Search student ID or name"></div>
+      <div class="panel"><div class="table-wrap" id="attendanceTable"><p class="empty">Loading attendance…</p></div></div>
+    </section>
+    <section id="page-sessions" class="page hidden">
+      <div class="toolbar"><div><h2>Sessions</h2><p>Manage class sessions.</p></div><button class="btn primary" id="startSessionBtn">+ Start session</button></div>
+      <div class="panel"><div class="table-wrap" id="sessionsTable"><p class="empty">Loading sessions…</p></div></div>
+    </section>
+    <section id="page-events" class="page hidden">
+      <div class="toolbar"><div><h2>Camera events</h2><p>Events recorded by the vision service.</p></div></div>
+      <div class="panel"><div class="table-wrap" id="eventsTable"><p class="empty">Loading camera events…</p></div></div>
+    </section>
+    <footer>SmartAttend AI · Prototype dashboard · Verify records in Firebase Console</footer>
+  </main>
+  <dialog id="studentDialog">
+    <form id="studentForm" method="dialog">
+      <div class="dialog-head"><div><p class="eyebrow">STUDENT REGISTRATION</p><h2>Add student</h2></div><button type="button" class="icon-btn" id="closeStudentDialog" aria-label="Close">×</button></div>
+      <label>Student ID<input id="studentId" required maxlength="40" placeholder="STU001"></label>
+      <label>Full name<input id="studentName" required maxlength="100" placeholder="Student name"></label>
+      <label>RFID card UID <span class="muted">(optional until scanned)</span><input id="cardUid" maxlength="40" placeholder="Enter actual scanned UID"></label>
+      <p class="hint">Do not invent UIDs. Enter the UID shown by your physical RFID reader.</p>
+      <div class="dialog-actions"><button type="button" class="btn secondary" id="cancelStudent">Cancel</button><button class="btn primary" id="saveStudentBtn" type="submit">Save student</button></div>
+    </form>
+  </dialog>
+  <dialog id="sessionDialog">
+    <form id="sessionForm" method="dialog">
+      <div class="dialog-head"><div><p class="eyebrow">CLASS SESSION</p><h2>Start session</h2></div><button type="button" class="icon-btn" id="closeSessionDialog" aria-label="Close">×</button></div>
+      <label>Session name<input id="sessionName" required maxlength="100" placeholder="e.g. Computer Science Lecture"></label>
+      <div class="dialog-actions"><button type="button" class="btn secondary" id="cancelSession">Cancel</button><button class="btn primary" type="submit">Start session</button></div>
+    </form>
+  </dialog>
+</body>
+</html>

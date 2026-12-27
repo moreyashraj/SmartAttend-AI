@@ -1,0 +1,1 @@
+Copy firebase-config.example.js to firebase-config.js, then fill the Firebase Web App values. Never put service-account private keys in browser JavaScript.
